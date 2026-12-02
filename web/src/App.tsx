@@ -77,8 +77,17 @@ export default function App() {
       new URLSearchParams(window.location.search).get('startapp') ||
       '';
 
-    if (startParam.startsWith('store_')) {
-      const sid = startParam.slice(6);
+    const hostParts = window.location.hostname.split('.');
+    const subStore =
+      hostParts.length >= 3 &&
+      !window.location.hostname.endsWith('workers.dev') &&
+      !window.location.hostname.endsWith('pages.dev') &&
+      !['www', 'app', 'admin', 'api'].includes(hostParts[0])
+        ? hostParts[0]
+        : '';
+
+    if (subStore || startParam.startsWith('store_')) {
+      const sid = subStore || startParam.slice(6);
       setStartStoreId(sid);
       apiRequest(`/api/store/stores/${sid}`)
         .then((data) => setStorefront(data))

@@ -13,7 +13,7 @@ const app = new Hono<{ Bindings: Env; Variables: AppVariables }>();
 app.get('/stores/:merchantId', async (c) => {
   const merchantId = c.req.param('merchantId');
   const merchant = await c.env.DB.prepare(
-    'SELECT id, store_name, username, custom_bot_username FROM merchants WHERE id = ?1 AND status = \'ACTIVE\''
+    'SELECT id, store_name, username, custom_bot_username FROM merchants WHERE (id = ?1 OR subdomain = ?1) AND status = \'ACTIVE\''
   ).bind(merchantId).first<any>();
 
   if (!merchant) {
@@ -29,7 +29,7 @@ app.get('/stores/:merchantId', async (c) => {
      WHERE p.merchant_id = ?1 AND p.status = 'ACTIVE'
      GROUP BY p.id
      ORDER BY p.created_at DESC`
-  ).bind(merchantId).all();
+  ).bind(merchant.id).all();
 
   return c.json({ ok: true, data: { merchant, products } });
 });

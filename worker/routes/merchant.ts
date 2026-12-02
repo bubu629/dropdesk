@@ -411,8 +411,8 @@ app.post('/bot', async (c) => {
   }
 
   const merchant = await c.env.DB.prepare(
-    'SELECT id FROM merchants WHERE telegram_user_id = ?1'
-  ).bind(tgUser.id).first<{ id: string }>();
+    'SELECT id, subdomain, domain_pool_id FROM merchants WHERE telegram_user_id = ?1'
+  ).bind(tgUser.id).first<{ id: string; subdomain: string | null; domain_pool_id: number | null }>();
   if (!merchant) return c.json({ ok: false, error: { code: 'NOT_FOUND', message: '商家不存在' } }, 404);
 
   // 1) 调用 Telegram getMe 校验 Token
@@ -440,13 +440,38 @@ app.post('/bot', async (c) => {
     return c.json({ ok: false, error: { code: 'WEBHOOK_FAILED', message: '设置 Webhook 失败: ' + (whJson.description || '') } }, 400);
   }
 
-  // 3) 加密保存 Token
+  // 3) 分配专属子域名并挂载 Bot 左下角菜单
+  const subdomain = merchant.subdomain || botUsername.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const pool = await c.env.DB.prepare(
+    "SELECT domain FROM domain_pools WHERE id = ?1 AND status = 'ACTIVE'"
+  ).bind(merchant.domain_pool_id || 1).first<{ domain: string }>();
+  const domain = pool?.domain || "aiptv.xyz";
+  const storeUrl = `https://${subdomain}.${domain}`;
+
+  let menuMounted = 0;
+  try {
+    const menuRes = await fetch(`https://api.telegram.org/bot${token}/setChatMenuButton`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        menu_button: {
+          type: "web_app",
+          text: "🛍️ 打开店铺",
+          web_app: { url: storeUrl }
+        }
+      })
+    });
+    const menuJson = await menuRes.json<any>();
+    if (menuJson.ok) menuMounted = 1;
+  } catch (_) {}
+
+  // 4) 加密保存 Token 与域名信息
   const encToken = await encryptKey(token, c.env.KEY_ENCRYPTION_SECRET);
   await c.env.DB.prepare(
-    'UPDATE merchants SET custom_bot_token_enc = ?1, custom_bot_username = ?2, custom_bot_secret = ?3, updated_at = ?4 WHERE id = ?5'
-  ).bind(encToken, botUsername, secret, Date.now(), merchant.id).run();
+    "UPDATE merchants SET custom_bot_token_enc = ?1, custom_bot_username = ?2, custom_bot_secret = ?3, subdomain = ?4, menu_mounted = ?5, updated_at = ?6 WHERE id = ?7"
+  ).bind(encToken, botUsername, secret, subdomain, menuMounted, Date.now(), merchant.id).run();
 
-  return c.json({ ok: true, data: { bound: true, bot_username: botUsername, webhook_url: webhookUrl } });
+  return c.json({ ok: true, data: { bound: true, bot_username: botUsername, webhook_url: webhookUrl, store_url: storeUrl, menu_mounted: menuMounted === 1 } });
 });
 
 // 解绑自有 Bot
