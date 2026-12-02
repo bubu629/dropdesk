@@ -7,7 +7,7 @@ DropDesk 是一套面向 Telegram 电商、数字权益分发与独立开发者�
 * **Bot 入口**：[https://t.me/DropDesk629bot](https://t.me/DropDesk629bot)
 * **Mini App 直连**：[https://t.me/DropDesk629bot/app](https://t.me/DropDesk629bot/app)
 * **Mini App 域名入口（`t.me.app` 格式）**：`https://t.me.app/DropDesk629bot/app`
-* **Web App 域名**：[https://sudburycheck.ca/](https://sudburycheck.ca/)
+
 
 ---
 
