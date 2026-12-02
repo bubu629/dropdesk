@@ -1,4 +1,5 @@
 export interface Env {
+  ADMIN_TELEGRAM_IDS?: string;
   BINANCE_API_KEY?: string;
   BINANCE_API_SECRET?: string;
   BINANCE_DEPOSIT_ADDRESS?: string;
