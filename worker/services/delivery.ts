@@ -1,3 +1,4 @@
+import { createGroupInviteLink, resolveBotToken } from "./group";
 import type { Env } from '../types';
 import { decryptKey, genId } from './crypto';
 import { sendMessage } from './telegramApi';
@@ -9,7 +10,7 @@ export async function executeOrderDelivery(env: Env, orderId: string): Promise<v
   const now = Date.now();
 
   const order = await env.DB.prepare(
-    `SELECT o.*, m.telegram_user_id AS merchant_tg_id, m.store_name
+    `SELECT o.*, m.telegram_user_id AS merchant_tg_id, m.store_name, m.custom_bot_token_enc
      FROM orders o
      JOIN merchants m ON m.id = o.merchant_id
      WHERE o.id = ?1`
@@ -30,7 +31,7 @@ export async function executeOrderDelivery(env: Env, orderId: string): Promise<v
   }
 
   const item = await env.DB.prepare(
-    `SELECT oi.*, p.delivery_type, p.file_url, p.webhook_url
+    `SELECT oi.*, p.delivery_type, p.file_url, p.webhook_url, p.group_chat_id, p.duration_days
      FROM order_items oi
      JOIN products p ON p.id = oi.product_id
      WHERE oi.order_id = ?1
@@ -59,7 +60,22 @@ export async function executeOrderDelivery(env: Env, orderId: string): Promise<v
     let messageBody = '';
     let payloadContent = '';
 
-    if (item.delivery_type === 'KEY') {
+    if (item.group_chat_id) {
+      const botToken = await resolveBotToken(env, order.custom_bot_token_enc);
+      const inviteLink = await createGroupInviteLink(botToken, item.group_chat_id, order.order_no);
+      const days = item.duration_days || 30;
+      const expiresAt = Date.now() + days * 24 * 60 * 60 * 1000;
+      await env.DB.prepare(
+        `INSERT INTO group_subscriptions (id, order_id, merchant_id, buyer_telegram_id, chat_id, invite_link, expires_at, status, created_at)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, 'ACTIVE', ?8)`
+      ).bind(genId("gsub"), order.id, order.merchant_id, order.buyer_telegram_id, item.group_chat_id, inviteLink, expiresAt, Date.now()).run();
+      payloadContent = inviteLink;
+      messageBody =
+        `✅ <b>付费入群开通成功！</b>\n\n` +
+        `订单号：<code>${order.order_no}</code>\n` +
+        `有效期：${days} 天\n` +
+        `专属一次性入群链接（仅限本人使用）：\n${inviteLink}`;
+    } else if (item.delivery_type === 'KEY') {
       const { results: keys } = await env.DB.prepare(
         `SELECT key_content FROM inventory_keys WHERE locked_order_id = ?1 AND status = 'SOLD'`
       )

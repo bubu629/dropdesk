@@ -6,8 +6,21 @@
     <title>DropDesk</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
-  </head>
-  <body class="bg-slate-50 text-slate-900">
+  <style id="dropdesk-dark">
+  html, body, #root { background-color: #0B1120 !important; color: #F1F5F9 !important; color-scheme: dark; }
+  .card { background-color: #131C31 !important; border: 1px solid #1E293B !important; color: #F1F5F9 !important; border-radius: 16px; padding: 16px; }
+  input, select, textarea { background-color: #1E293B !important; border-color: #334155 !important; color: #F8FAFC !important; }
+  input::placeholder, textarea::placeholder { color: #64748B !important; }
+  .toast { background-color: #1E293B !important; color: #FCD34D !important; border: 1px solid #334155 !important; }
+</style>
+<script>
+  try {
+    var tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) { tg.setHeaderColor && tg.setHeaderColor("#0B1120"); tg.setBackgroundColor && tg.setBackgroundColor("#0B1120"); }
+  } catch (e) {}
+</script>
+</head>
+  <body class="bg-[#0B1120] text-slate-100">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

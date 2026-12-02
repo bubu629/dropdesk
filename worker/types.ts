@@ -1,4 +1,11 @@
 export interface Env {
+  BINANCE_API_KEY?: string;
+  BINANCE_API_SECRET?: string;
+  BINANCE_DEPOSIT_ADDRESS?: string;
+  BINANCE_TRC20_ADDRESS?: string;
+  BINANCE_BEP20_ADDRESS?: string;
+  BINANCE_trc20_ADDRESS?: string;
+  BINANCE_bep20_ADDRESS?: string;
   DB: D1Database;
   TELEGRAM_BOT_TOKEN: string;
   TELEGRAM_WEBHOOK_SECRET: string;

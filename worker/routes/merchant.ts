@@ -123,8 +123,8 @@ app.post('/products', async (c) => {
   const productId = genId('prd');
   const stmts: D1PreparedStatement[] = [
     c.env.DB.prepare(
-      `INSERT INTO products (id, merchant_id, title, description, delivery_type, file_url, webhook_url, status, created_at, updated_at)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, 'ACTIVE', ?8, ?8)`
+      `INSERT INTO products (id, merchant_id, title, description, delivery_type, file_url, webhook_url, status, created_at, updated_at, group_chat_id, duration_days)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, 'ACTIVE', ?8, ?8, ?9, ?10)`
     ).bind(
       productId,
       merchant.id,
@@ -133,7 +133,9 @@ app.post('/products', async (c) => {
       body.delivery_type || 'KEY',
       body.file_url?.trim() || null,
       body.webhook_url?.trim() || null,
-      now
+      now,
+        body.group_chat_id?.trim() || null,
+        Number(body.duration_days) || 30
     ),
   ];
 

@@ -39,8 +39,11 @@ import type { Env } from './types';
 import merchantRoutes from './routes/merchant';
 import storeRoutes from './routes/store';
 import webhookRoutes from './routes/webhook';
+import walletRoutes from './routes/wallet';
+import { syncBinanceDeposits } from './services/binance';
 import { releaseExpiredOrdersAndKeys } from './services/inventory';
 import { executeOrderDelivery } from './services/delivery';
+import { kickExpiredGroupMembers } from './services/group';
 
 const app = new Hono<{ Bindings: Env }>();
 app.get('/', (c) => c.html(LANDING_HTML));
@@ -58,6 +61,7 @@ app.get('/api/health', (c) => c.json({ ok: true, service: 'dropdesk', time: Date
 app.route('/api/merchant', merchantRoutes);
 app.route('/api/store', storeRoutes);
 app.route('/api/webhooks', webhookRoutes);
+app.route('/api/wallet', walletRoutes);
 
 export default {
   fetch: app.fetch,
@@ -66,6 +70,8 @@ export default {
       (async () => {
         // 1. 释放超时未支付订单和锁定卡密
         await releaseExpiredOrdersAndKeys(env.DB);
+        await kickExpiredGroupMembers(env);
+        await syncBinanceDeposits(env);
 
         // 2. 自动重试发货失败（重试次数 < 3）的订单
         const { results: failed } = await env.DB.prepare(
