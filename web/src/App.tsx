@@ -406,8 +406,8 @@ async function loadMerchantData() {
   if (startStoreId && !startProductId) {
     if (showStoreWallet) {
       return (
-        <div className="min-h-screen bg-[#0B1120]">
-          <div className="p-3 border-b border-slate-800 flex items-center justify-between bg-[#0B1120]">
+        <div className="min-h-screen bg-[#17212B]">
+          <div className="p-3 border-b border-slate-600/70/70 flex items-center justify-between bg-[#17212B]">
             <button
               onClick={() => setShowStoreWallet(false)}
               className="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 text-xs font-medium"
@@ -481,14 +481,14 @@ async function loadMerchantData() {
           <button onClick={() => { setStartProductId(null); loadMerchantData(); }} className="text-xs text-slate-400">
             {t.backHome}
           </button>
-          <button onClick={toggleLang} className="text-xs px-2 py-0.5 bg-[#1E293B] text-slate-300 rounded-full">
+          <button onClick={toggleLang} className="text-xs px-2 py-0.5 bg-[#2B394A] text-slate-300 rounded-full">
             {lang === 'zh' ? 'EN' : '中'}
           </button>
         </div>
         {loading || !checkoutProduct ? (
           <div className="text-center py-20 text-slate-400">{t.loadingProduct}</div>
         ) : (
-          <div className="bg-[#131C31] rounded-2xl p-5 shadow-sm border border-slate-100">
+          <div className="bg-[#232E3C] rounded-2xl p-5 shadow-sm border border-slate-100">
             <div className="text-xs text-emerald-400 font-medium mb-1">{checkoutProduct.store_name}</div>
             <h1 className="text-xl font-bold mb-2">{checkoutProduct.title}</h1>
             <p className="text-sm text-slate-300 mb-4 whitespace-pre-wrap">{checkoutProduct.description || t.defaultDesc}</p>
@@ -499,7 +499,7 @@ async function loadMerchantData() {
                   key={v.id}
                   onClick={() => setSelectedVariant(v.id)}
                   className={`w-full flex justify-between items-center p-3 rounded-xl border text-left ${
-                    selectedVariant === v.id ? 'border-blue-600 bg-blue-50' : 'border-slate-800'
+                    selectedVariant === v.id ? 'border-blue-600 bg-blue-50' : 'border-slate-600/70/70'
                   }`}
                 >
                   <div>
@@ -537,10 +537,10 @@ async function loadMerchantData() {
           <p className="text-xs text-slate-400">{me?.merchant?.store_name || t.subtitle}</p>
         </div>
         <div className="flex items-center gap-1.5">
-          <button onClick={toggleLang} className="text-xs px-2 py-1 bg-[#1E293B] text-slate-300 rounded-full font-medium">
+          <button onClick={toggleLang} className="text-xs px-2 py-1 bg-[#2B394A] text-slate-300 rounded-full font-medium">
             {lang === 'zh' ? 'EN' : '中'}
           </button>
-          <button onClick={() => setShowSettings(true)} className="text-xs px-2.5 py-1 bg-[#1E293B] text-slate-200 rounded-full">
+          <button onClick={() => setShowSettings(true)} className="text-xs px-2.5 py-1 bg-[#2B394A] text-slate-200 rounded-full">
             {t.settings}
           </button>
           <button onClick={() => setShowUpgrade(true)} className="text-xs px-2.5 py-1 bg-blue-600 text-white rounded-full font-medium">
@@ -552,11 +552,11 @@ async function loadMerchantData() {
       {tab === 'merchant' && (
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
-            <div className="bg-[#131C31] p-4 rounded-2xl border border-slate-100 shadow-sm">
+            <div className="bg-[#232E3C] p-4 rounded-2xl border border-slate-100 shadow-sm">
               <div className="text-xs text-slate-400">{t.totalRevenue}</div>
               <div className="text-2xl font-bold mt-1">⭐ {me?.stats?.total_stars || 0}</div>
             </div>
-            <div className="bg-[#131C31] p-4 rounded-2xl border border-slate-100 shadow-sm">
+            <div className="bg-[#232E3C] p-4 rounded-2xl border border-slate-100 shadow-sm">
               <div className="text-xs text-slate-400">{t.totalOrders}</div>
               <div className="text-2xl font-bold mt-1">{me?.stats?.total_orders || 0}</div>
             </div>
@@ -570,12 +570,12 @@ async function loadMerchantData() {
           </div>
 
           {showCreate && (
-            <div className="bg-[#131C31] p-4 rounded-2xl border border-slate-800 space-y-3">
+            <div className="bg-[#232E3C] p-4 rounded-2xl border border-slate-600/70/70 space-y-3">
               <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t.titlePh} className="w-full border rounded-lg px-3 py-2 text-sm" />
               <textarea value={desc} onChange={(e) => setDesc(e.target.value)} placeholder={t.descPh} className="w-full border rounded-lg px-3 py-2 text-sm" rows={2} />
               <div className="grid grid-cols-3 gap-2">
                 {(['KEY', 'FILE', 'WEBHOOK'] as const).map((dt) => (
-                  <button key={dt} onClick={() => setDeliveryType(dt)} className={`py-1.5 text-xs rounded-lg border ${deliveryType === dt ? 'bg-blue-600 text-white border-blue-600' : 'border-slate-800'}`}>
+                  <button key={dt} onClick={() => setDeliveryType(dt)} className={`py-1.5 text-xs rounded-lg border ${deliveryType === dt ? 'bg-blue-600 text-white border-blue-600' : 'border-slate-600/70/70'}`}>
                     {dt === 'KEY' ? t.typeKey : dt === 'FILE' ? t.typeFile : t.typeWebhook}
                   </button>
                 ))}
@@ -611,7 +611,7 @@ async function loadMerchantData() {
                       placeholder={t.variantNamePh}
                       className="flex-1 border rounded-lg px-3 py-2 text-sm"
                     />
-                    <div className="flex items-center border rounded-lg px-2.5 bg-[#0B1120] w-32">
+                    <div className="flex items-center border rounded-lg px-2.5 bg-[#17212B] w-32">
                       <span className="text-xs text-slate-400 whitespace-nowrap mr-1">{t.priceLabel}</span>
                       <input
                         type="number"
@@ -645,12 +645,12 @@ async function loadMerchantData() {
           ) : (
             <div className="space-y-3">
               {products.map((p) => (
-                <div key={p.id} className="bg-[#131C31] p-4 rounded-2xl border border-slate-100 shadow-sm">
+                <div key={p.id} className="bg-[#232E3C] p-4 rounded-2xl border border-slate-100 shadow-sm">
                   <div className="flex justify-between items-start mb-2">
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-semibold text-sm">{p.title}</span>
-                        <span className={`text-[10px] px-1.5 py-0.5 rounded ${p.status === 'ACTIVE' ? 'bg-green-50 text-green-600' : 'bg-[#1E293B] text-slate-400'}`}>
+                        <span className={`text-[10px] px-1.5 py-0.5 rounded ${p.status === 'ACTIVE' ? 'bg-green-50 text-green-600' : 'bg-[#2B394A] text-slate-400'}`}>
                           {p.status === 'ACTIVE' ? t.active : t.inactive}
                         </span>
                       </div>
@@ -662,7 +662,7 @@ async function loadMerchantData() {
                   </div>
 
                   {p.variants?.map((v: any) => (
-                    <div key={v.id} className="flex justify-between items-center text-xs bg-[#0B1120] p-2.5 rounded-xl mt-2">
+                    <div key={v.id} className="flex justify-between items-center text-xs bg-[#17212B] p-2.5 rounded-xl mt-2">
                       <span>{v.name} · ⭐ {v.price_stars}</span>
                       <div className="flex items-center gap-2">
                         {p.delivery_type === 'KEY' && (
@@ -692,7 +692,7 @@ async function loadMerchantData() {
 
           {showUpgrade && (
             <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
-              <div className="bg-[#131C31] rounded-2xl p-5 w-full max-w-sm space-y-4">
+              <div className="bg-[#232E3C] rounded-2xl p-5 w-full max-w-sm space-y-4">
                 <div>
                   <div className="font-bold text-base">{t.proTitle}</div>
                   <div className="text-xs text-slate-400 mt-1">
@@ -726,7 +726,7 @@ async function loadMerchantData() {
 
           {showSettings && (
             <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
-              <div className="bg-[#131C31] rounded-2xl p-4 w-full max-w-sm space-y-3">
+              <div className="bg-[#232E3C] rounded-2xl p-4 w-full max-w-sm space-y-3">
                 <div className="font-semibold text-sm">{t.settings}</div>
                 <input value={storeNameInput} onChange={(e) => setStoreNameInput(e.target.value)} placeholder={t.storeNamePh} className="w-full border rounded-xl px-3 py-2 text-sm" />
                 <textarea value={deliveryTplInput} onChange={(e) => setDeliveryTplInput(e.target.value)} rows={3} placeholder={t.deliveryTplPh} className="w-full border rounded-xl p-3 text-xs" />
@@ -795,7 +795,7 @@ async function loadMerchantData() {
 
           {editingProduct && (
             <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
-              <div className="bg-[#131C31] rounded-2xl p-4 w-full max-w-sm space-y-3">
+              <div className="bg-[#232E3C] rounded-2xl p-4 w-full max-w-sm space-y-3">
                 <div className="font-semibold text-sm">{t.editProduct}</div>
                 <input value={editingProduct.title} onChange={(e) => setEditingProduct({ ...editingProduct, title: e.target.value })} className="w-full border rounded-xl px-3 py-2 text-sm" />
                 <textarea value={editingProduct.description || ''} onChange={(e) => setEditingProduct({ ...editingProduct, description: e.target.value })} rows={3} className="w-full border rounded-xl p-3 text-xs" />
@@ -812,10 +812,10 @@ async function loadMerchantData() {
 
           {addVarProductId && (
             <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
-              <div className="bg-[#131C31] rounded-2xl p-4 w-full max-w-sm space-y-3">
+              <div className="bg-[#232E3C] rounded-2xl p-4 w-full max-w-sm space-y-3">
                 <div className="font-semibold text-sm">{t.appendVariant}</div>
                 <input value={addVarName} onChange={(e) => setAddVarName(e.target.value)} placeholder={t.appendVariantPh} className="w-full border rounded-xl px-3 py-2 text-sm" />
-                <div className="flex items-center border rounded-xl px-3 bg-[#0B1120]">
+                <div className="flex items-center border rounded-xl px-3 bg-[#17212B]">
                   <span className="text-xs text-slate-400 whitespace-nowrap mr-2">{t.priceStarsLabel}</span>
                   <input type="number" value={addVarPrice} onChange={(e) => setAddVarPrice(e.target.value)} placeholder="10" className="w-full py-2 text-sm bg-transparent outline-none" />
                 </div>
@@ -829,7 +829,7 @@ async function loadMerchantData() {
 
           {importVariantId && (
             <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
-              <div className="bg-[#131C31] rounded-2xl p-4 w-full max-w-sm space-y-3">
+              <div className="bg-[#232E3C] rounded-2xl p-4 w-full max-w-sm space-y-3">
                 <div className="font-semibold text-sm">{t.importKeysTitle}</div>
                 <textarea value={keysText} onChange={(e) => setKeysText(e.target.value)} rows={6} placeholder="KEY-001
 KEY-002" className="w-full border rounded-xl p-3 text-xs font-mono" />
@@ -847,7 +847,7 @@ KEY-002" className="w-full border rounded-xl p-3 text-xs font-mono" />
         <div className="space-y-3">
           <h2 className="font-semibold text-sm">{t.merchantOrders} ({merchantOrders.length})</h2>
           {merchantOrders.map((o) => (
-            <div key={o.id} className="bg-[#131C31] p-4 rounded-2xl border border-slate-100 shadow-sm text-xs space-y-1.5">
+            <div key={o.id} className="bg-[#232E3C] p-4 rounded-2xl border border-slate-100 shadow-sm text-xs space-y-1.5">
               <div className="flex justify-between font-medium">
                 <span>{o.order_no}</span>
                 <span className="text-emerald-400">{o.status}</span>
@@ -871,14 +871,14 @@ KEY-002" className="w-full border rounded-xl p-3 text-xs font-mono" />
         <div className="space-y-3">
           <h2 className="font-semibold text-sm">{t.buyerOrders} ({buyerOrders.length})</h2>
           {buyerOrders.map((o) => (
-            <div key={o.id} className="bg-[#131C31] p-4 rounded-2xl border border-slate-100 shadow-sm text-xs space-y-1.5">
+            <div key={o.id} className="bg-[#232E3C] p-4 rounded-2xl border border-slate-100 shadow-sm text-xs space-y-1.5">
               <div className="flex justify-between font-medium">
                 <span>{o.order_no}</span>
                 <span className="text-green-600">{o.status}</span>
               </div>
               <div className="text-slate-300">{o.title_snapshot} · ⭐ {o.total_stars}</div>
               {o.payload_content && (
-                <div className="bg-[#0B1120] p-2.5 rounded-lg font-mono text-xs break-all select-all">
+                <div className="bg-[#17212B] p-2.5 rounded-lg font-mono text-xs break-all select-all">
                   {o.payload_content}
                 </div>
               )}
@@ -887,7 +887,7 @@ KEY-002" className="w-full border rounded-xl p-3 text-xs font-mono" />
         </div>
       )}
 
-      <div className="fixed bottom-0 left-0 right-0 bg-[#131C31] border-t border-slate-800 flex justify-around py-2.5 text-xs">
+      <div className="fixed bottom-0 left-0 right-0 bg-[#232E3C] border-t border-slate-600/70/70 flex justify-around py-2.5 text-xs">
         <button onClick={() => { setTab('merchant'); loadMerchantData(); }} className={tab === 'merchant' ? 'text-emerald-400 font-semibold' : 'text-slate-400'}>{t.tabMerchant}</button>
         <button onClick={() => { setTab('orders'); loadMerchantData(); }} className={tab === 'orders' ? 'text-emerald-400 font-semibold' : 'text-slate-400'}>{t.tabOrders}</button>
         <button onClick={() => { setTab('buyer_orders'); loadBuyerOrders(); }} className={tab === 'buyer_orders' ? 'text-emerald-400 font-semibold' : 'text-slate-400'}>{t.tabBuyer}</button>

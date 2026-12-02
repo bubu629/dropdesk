@@ -99,9 +99,9 @@ export default function WalletPanel({ username }: { username?: string }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B1120] text-slate-100 p-4 pb-24 space-y-4">
+    <div className="min-h-screen bg-[#17212B] text-slate-100 p-4 pb-24 space-y-4">
       {/* 顶部用户信息与余额栏 */}
-      <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+      <div className="flex items-center justify-between border-b border-slate-600/70/70 pb-4">
         <div>
           <div className="text-xs text-slate-400">当前用户：{username || 'Telegram User'}</div>
           <div className="flex items-center gap-6 mt-1.5">
@@ -136,7 +136,7 @@ export default function WalletPanel({ username }: { username?: string }) {
       </div>
 
       {msg && (
-        <div className="p-3 rounded-xl bg-slate-800/90 border border-slate-700 text-xs text-amber-300">
+        <div className="p-3 rounded-xl bg-slate-800/90 border border-slate-600/70 text-xs text-amber-300">
           {msg}
         </div>
       )}
@@ -145,14 +145,14 @@ export default function WalletPanel({ username }: { username?: string }) {
         <div className="space-y-3">
           <div className="text-sm font-semibold text-amber-400">🛡️ 全站提现审核与打款管理</div>
           {adminList.length === 0 ? (
-            <div className="rounded-2xl bg-[#131C31] border border-slate-800 p-6 text-center text-xs text-slate-400">
+            <div className="rounded-2xl bg-[#232E3C] border border-slate-600/70/70 p-6 text-center text-xs text-slate-400">
               暂无提现申请记录
             </div>
           ) : (
             adminList.map((w) => (
               <div
                 key={w.id}
-                className="rounded-2xl bg-[#131C31] border border-slate-800 p-4 space-y-2.5 text-xs"
+                className="rounded-2xl bg-[#232E3C] border border-slate-600/70/70 p-4 space-y-2.5 text-xs"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-base text-emerald-400">
@@ -172,7 +172,7 @@ export default function WalletPanel({ username }: { username?: string }) {
                 </div>
 
                 <div className="text-slate-400">用户 TG ID：{w.telegram_user_id}</div>
-                <div className="flex items-center justify-between gap-2 bg-[#0B1120] p-2 rounded-lg border border-slate-800">
+                <div className="flex items-center justify-between gap-2 bg-[#17212B] p-2 rounded-lg border border-slate-600/70/70">
                   <span className="break-all text-slate-200 select-all">{w.to_address}</span>
                   <button
                     onClick={() => {
@@ -198,7 +198,7 @@ export default function WalletPanel({ username }: { username?: string }) {
                       placeholder="选填：打款后的链上 TxID / 交易哈希"
                       value={txInputs[w.id] || ''}
                       onChange={(e) => setTxInputs({ ...txInputs, [w.id]: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg bg-[#1E293B] border border-slate-700 text-xs text-white"
+                      className="w-full px-3 py-2 rounded-lg bg-[#2B394A] border border-slate-600/70 text-xs text-white"
                     />
                     <div className="grid grid-cols-2 gap-2">
                       <button
@@ -225,7 +225,7 @@ export default function WalletPanel({ username }: { username?: string }) {
       ) : (
         <>
           {/* 卡片 1：充值消费余额 */}
-          <div className="rounded-2xl bg-[#131C31] border border-slate-800 p-4 space-y-4">
+          <div className="rounded-2xl bg-[#232E3C] border border-slate-600/70/70 p-4 space-y-4">
             <div className="text-sm font-semibold text-emerald-400">充值消费余额 (USDT)</div>
 
             <div className="grid grid-cols-2 gap-3">
@@ -236,7 +236,7 @@ export default function WalletPanel({ username }: { username?: string }) {
                   className={`py-2.5 rounded-xl text-sm font-semibold transition ${
                     depNetwork === net
                       ? 'bg-emerald-600 text-white'
-                      : 'bg-[#1E293B] text-slate-300'
+                      : 'bg-[#2B394A] text-slate-300'
                   }`}
                 >
                   {net === 'TRC20' ? 'TRC20 (Tron)' : 'BEP20 (BSC)'}
@@ -250,7 +250,7 @@ export default function WalletPanel({ username }: { username?: string }) {
                   key={amt}
                   disabled={loading}
                   onClick={() => handleDeposit(amt)}
-                  className="py-2.5 rounded-xl bg-[#1E293B] hover:bg-slate-700 text-sm font-semibold text-slate-100"
+                  className="py-2.5 rounded-xl bg-[#2B394A] hover:bg-slate-700 text-sm font-semibold text-slate-100"
                 >
                   {amt} USDT
                 </button>
@@ -258,7 +258,7 @@ export default function WalletPanel({ username }: { username?: string }) {
             </div>
 
             {activeDeposit && (
-              <div className="p-3 rounded-xl bg-[#0B1120] border border-emerald-500/40 space-y-2 text-xs">
+              <div className="p-3 rounded-xl bg-[#17212B] border border-emerald-500/40 space-y-2 text-xs">
                 <div className="text-emerald-400 font-semibold">
                   请务必转账精确金额（含尾数，5 分钟内自动到账）：
                 </div>
@@ -282,7 +282,7 @@ export default function WalletPanel({ username }: { username?: string }) {
           </div>
 
           {/* 卡片 2：收益提现 */}
-          <div className="rounded-2xl bg-[#131C31] border border-slate-800 p-4 space-y-3.5">
+          <div className="rounded-2xl bg-[#232E3C] border border-slate-600/70/70 p-4 space-y-3.5">
             <div className="text-sm font-semibold text-amber-400">收益提现（满 10 USDT）</div>
 
             <div>
@@ -293,7 +293,7 @@ export default function WalletPanel({ username }: { username?: string }) {
                 placeholder="最低 10"
                 value={wdAmount}
                 onChange={(e) => setWdAmount(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#1E293B] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#2B394A] border border-slate-600/70 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
               />
             </div>
 
@@ -302,7 +302,7 @@ export default function WalletPanel({ username }: { username?: string }) {
               <select
                 value={wdNetwork}
                 onChange={(e) => setWdNetwork(e.target.value as 'TRC20' | 'BEP20')}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#1E293B] border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#2B394A] border border-slate-600/70 text-sm text-white focus:outline-none focus:border-amber-500"
               >
                 <option value="TRC20">TRC20 (USDT)</option>
                 <option value="BEP20">BEP20 (BSC)</option>
@@ -316,7 +316,7 @@ export default function WalletPanel({ username }: { username?: string }) {
                 placeholder="请输入您的 USDT 收款地址"
                 value={wdAddress}
                 onChange={(e) => setWdAddress(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#1E293B] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#2B394A] border border-slate-600/70 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
               />
             </div>
 
